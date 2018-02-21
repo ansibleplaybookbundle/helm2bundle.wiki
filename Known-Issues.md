@@ -4,6 +4,25 @@ There is some discussion of drawbacks [here](https://github.com/kubernetes/helm/
 
 # Issues due to running in OpenShift
 
+## mongodb
+
+The pod fails with this in the log:
+
+```
+INFO  ==> Starting mongodb... 
+sed: can't read /bitnami/mongodb/conf/mongodb.conf: No such file or directory
+INFO  ==> Starting mongod...
+error: failed switching to "mongo": unable to find user mongo: no matching entries in passwd file
+```
+
+## postgresql
+
+The pod fails with this in the log:
+
+```
+initdb: could not look up effective user ID 1000280000: user does not exist
+```
+
 ## redis
 
 Found in the deployment resource details after observing that deployment was failing:
