@@ -17,3 +17,16 @@ message: 'pods "ee3658f8-f55a-434c-a59a-af19f917c760-redis-5d84c85d96-" is forbi
       status: "True"
       type: ReplicaFailure
 ```
+
+## rocketchat
+
+The ``mongodb`` pod fails with this in the log:
+
+```
+INFO  ==> Starting mongodb... 
+sed: can't read /bitnami/mongodb/conf/mongodb.conf: No such file or directory
+INFO  ==> Starting mongod...
+error: failed switching to "mongo": unable to find user mongo: no matching entries in passwd file
+```
+
+The ``rocketchat`` pod initially runs fine, but then it fails likely because it can't connect to mongodb.
