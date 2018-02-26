@@ -15,6 +15,8 @@ INFO  ==> Starting mongod...
 error: failed switching to "mongo": unable to find user mongo: no matching entries in passwd file
 ```
 
+The problem with the mongodb image is that it does not support being run as a non-root user. See https://github.com/bitnami/bitnami-docker-mongodb/issues/75
+
 ## postgresql
 
 The pod fails with this in the log:
@@ -39,7 +41,7 @@ message: 'pods "ee3658f8-f55a-434c-a59a-af19f917c760-redis-5d84c85d96-" is forbi
 
 ## rocketchat
 
-The ``mongodb`` pod fails with this in the log:
+The `mongodb` pod fails with this in the log:
 
 ```
 INFO  ==> Starting mongodb... 
@@ -48,4 +50,6 @@ INFO  ==> Starting mongod...
 error: failed switching to "mongo": unable to find user mongo: no matching entries in passwd file
 ```
 
-The ``rocketchat`` pod initially runs fine, but then it fails likely because it can't connect to mongodb.
+See [mongodb](#mongodb) for details.
+
+The ``rocketchat`` pod initially runs fine, but then it fails likely because it can't connect to mongodb. 
